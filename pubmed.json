@@ -1,0 +1,18 @@
+[
+  {
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/32410551/",
+    "source_type": "pubmed",
+    "author": "Bitencourt-Ferreira G, Rizzotto C, de Azevedo Junior WF",
+    "published_date": "2021",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI",
+      "Data Science"
+    ],
+    "trust_score": "",
+    "content_chunks": [
+      "Analysis of atomic coordinates of protein-ligand complexes can provide three-dimensional data to generate computational models to evaluate binding affinity and thermodynamic state functions. Application of machine learning techniques can create models to assess protein-ligand potential energy and binding affinity. These methods show superior predictive performance when compared with classical scoring functions available in docking programs."
+    ]
+  }
+]

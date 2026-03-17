@@ -1,0 +1,32 @@
+[
+  {
+    "source_url": "https://youtu.be/67_aMPDk2zw?si=zMu07kK1Mev95gNX",
+    "source_type": "youtube",
+    "author": "codebasics",
+    "published_date": "Unknown",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "General"
+    ],
+    "trust_score": "",
+    "content_chunks": [
+      "LLM Explained | What is LLM"
+    ]
+  },
+  {
+    "source_url": "https://youtu.be/htZRCE2GgIs?si=h2hN8NHAJ1qJVWGB",
+    "source_type": "youtube",
+    "author": "Jeff Su",
+    "published_date": "Unknown",
+    "language": "en",
+    "region": "Unknown",
+    "topic_tags": [
+      "AI"
+    ],
+    "trust_score": "",
+    "content_chunks": [
+      "The Only AI Tools You Need (12-Minute Guide)"
+    ]
+  }
+]

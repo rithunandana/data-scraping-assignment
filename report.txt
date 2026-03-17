@@ -1,0 +1,51 @@
+Data Scraping & Trust Scoring — Short Report
+=============================================
+
+1. SCRAPING STRATEGY
+---------------------
+Three scraping approaches were used based on source type.
+
+Blogs: HTTP GET requests fetch raw HTML which BeautifulSoup parses. Navigation,
+footers, scripts, and ads are removed before extracting paragraph text. Author
+and date are found using CSS selector patterns like [class*='author'] and <time>.
+
+YouTube: The free oEmbed endpoint retrieves channel name and title without an
+API key. youtube-transcript-api fetches the transcript. If transcripts are
+disabled, the video title is used as a fallback so the JSON is never empty.
+
+PubMed: NCBI E-utilities API (free, no key required) is called twice —
+esummary.fcgi returns JSON metadata and efetch.fcgi returns XML from which
+the abstract is extracted using BeautifulSoup's lxml-xml parser.
+
+2. TOPIC TAGGING METHOD
+------------------------
+A keyword-matching dictionary maps topic labels to trigger words. The full
+content text is lowercased and checked for each keyword. All matching labels
+are returned as topic_tags. Defaults to ["General"] if nothing matches.
+This is fast and interpretable but cannot detect context — for example,
+the word "model" would tag a fashion article as "Data Science".
+
+3. TRUST SCORE ALGORITHM
+--------------------------
+The score is a weighted average of five factors (range 0.0 to 1.0):
+
+  Factor                Weight   Logic
+  Author credibility    20%      Known/full-name authors score higher
+  Domain authority      25%      Credible domains (.edu, .gov, known sites) = 0.95
+  Recency               20%      Content <1yr = 1.0, >10yrs = 0.2
+  Medical disclaimer    15%      Health content without disclaimer penalised to 0.3
+  Citation count        20%      PubMed = 0.9, blogs with references score higher
+
+PubMed articles score ~0.85 due to peer review and structured metadata.
+Anonymous blogs without citations typically score ~0.35.
+
+4. EDGE CASE HANDLING
+----------------------
+- Missing author       -> credibility set to 0.3
+- Missing publish date -> recency set to 0.4 (neutral penalty)
+- Transcript disabled  -> falls back to video title; JSON entry still created
+- Medical content, no disclaimer -> medical sub-score set to 0.3
+- Spam/SEO domain      -> domain authority set to 0.1
+- Content >10 years    -> recency set to 0.2 (strong penalty)
+- Empty content_chunks -> trust score immediately returned as 0.1
+- Non-English content  -> langdetect identifies language; scoring unaffected
